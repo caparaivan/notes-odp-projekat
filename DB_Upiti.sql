@@ -1,0 +1,33 @@
+-- Kreiranje baze podataka
+CREATE DATABASE IF NOT EXISTS DEFAULT_DB;
+
+-- Koriscenje default baze podataka
+USE DEFAULT_DB;
+
+-- Kreiranje tabele za korisnike
+CREATE TABLE IF NOT EXISTS users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    korisnickoIme VARCHAR(50) UNIQUE NOT NULL,
+    uloga VARCHAR(15) NOT NULL,
+    lozinka VARCHAR(500) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS notes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  content TEXT NOT NULL,
+  image_url VARCHAR(512) NULL,
+  pinned BOOLEAN DEFAULT FALSE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS note_shares (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  note_id INT NOT NULL,
+  token VARCHAR(512) NOT NULL UNIQUE,
+  expires_at DATETIME NULL,
+  FOREIGN KEY (note_id) REFERENCES notes(id)
+);
